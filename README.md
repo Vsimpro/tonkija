@@ -1,10 +1,12 @@
-still work in progress
-
 # Tonkija
 "Tonkija", (noun), is a Finnish word for someone who searches through trash, clutter, or unwanted materials to find useful items.
 
 Personal library to simplify different scripting tasks on playwright/rustwright on various projects. 
 
+> [!IMPORTANT]
+> This is meant originally for my personal use, and is in early development.
+> The happy userflows have been tested to work, but bugs may arise. 
+> There likely will be breaking changes, beware!
 
 ## Usage
 

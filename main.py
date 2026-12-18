@@ -23,20 +23,19 @@ def load_template( template_path : str ) -> dict:
 #   the MAIN interface of Tonkija.
 #
 
-def main( template_path : str ):
+def main( template : yaml ):
     """
     Run a parsing task as defined in a "template."
     Each template should represent one parsing task/ one key piece of data to extract.
+
+    load_template is given in this library, you must load the .yml into :yaml before hand and pass it to this function as YAML. 
     
     Args:
-        template_path (str): The .yml template that includes possible actions, target, and browser configurations.
+        template (YAML): The loaded YAML template that includes the possible actions, target, and browser configurations.
     
     Returns:
         parsed_data (any): returns what selectorlib parses from the HTML as per the parsing rules in the template. 
     """
-    
-    # Load the template and map the values
-    template = load_template( template_path )
      
     target_url     = template["source"]["url"]
     parsing_rules  = template.get( "parser",  None)
@@ -65,7 +64,8 @@ def main( template_path : str ):
 
 if __name__ == "__main__":
     # Testing purposes
-    parsed_data = main( "templates/demo.yml" )
+    template    = load_template( "templates/demo.yml" )
+    parsed_data = main( template )
 
     print(f"[{__name__}] Parsed data: {parsed_data}")
         
