@@ -1,0 +1,54 @@
+#
+#       Source definitions. Other than URL, for just running it, they are not explicitly necessary.
+#
+source:
+  name: "vs1m"
+  url:  
+        &BASE_URL
+        "https://vs1m.pro"
+  type: "website"
+
+
+#
+#       Parsing rules for selector lib
+#
+parser:
+  track:
+    css: "#spotify"
+    type: Text
+
+
+#
+#       Browser scripting.
+#
+actions:
+  - goto: *BASE_URL
+
+  - sleep:
+      time: 1
+
+  - click: "body > div > div.main.legacy > a"
+  
+  - javascript: "document.querySelectorAll('*').forEach(e => { e.style.backgroundColor = 'white'; e.style.color = 'black'; });"
+
+  - sleep:
+      time: 1
+
+  - click: "body > div.main > div.about > p:nth-child(5) > i > a"
+
+  - sleep:
+      time: 5
+
+  - wait: "#spotify"
+
+
+#
+#       Browser configuration
+#
+
+configuration:
+  viewport:
+    width:  1440
+    height: 2140
+
+  headless: false

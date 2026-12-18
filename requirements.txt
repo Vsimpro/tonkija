@@ -1,0 +1,3 @@
+PyYAML==6.0.5
+rustwright==0.3.2
+selectorlib==0.16.0
