@@ -1,5 +1,7 @@
 from rustwright.sync_api import *
 
+import tor.manager as tor
+
 from src.utilities       import *
 from src.browser_actions import BrowserController
 
@@ -92,3 +94,23 @@ def open( url : str, actions : dict | None = None, cookies : str | None = None, 
     # Done! 
     printl("[✓] Page loaded. ")
     return html
+
+
+def open_through_tor( *args, **kwargs ) -> str | None:
+    """
+    Acts as a Tor wrapper for Open: 
+    Uses rustwright to fetch the HTML from a given url through the Tor network.
+    
+    Args:
+        *args, **kwargs : Forwarded to open().
+
+    Returns:
+        str | None : The HTML of the page, or None if all retries failed.
+    """
+    tor_manager = tor.Manager()
+
+    return tor_manager.execute_function(
+        open,
+        *args,
+        **{ **kwargs, "proxy" : { "server" : "socks5://127.0.0.1:9050" } },
+    )

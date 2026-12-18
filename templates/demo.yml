@@ -13,7 +13,7 @@ source:
 #       Parsing rules for selector lib
 #
 parser:
-  track:
+  data:
     css: "#spotify"
     type: Text
 
@@ -52,3 +52,6 @@ configuration:
     height: 2140
 
   headless: false
+
+# Tor enabled? false/true
+tor: true
